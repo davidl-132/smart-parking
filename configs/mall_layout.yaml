@@ -1,0 +1,161 @@
+mall_name: "Urban Central Mall Parking"
+version: "1.0"
+
+entrances:
+  - id: "ENT-1"
+    entry_floor: "B1"
+    base_entry_delay_sec: 12.0
+
+exits:
+  - id: "EXT-1"
+    exit_floor: "B1"
+
+destinations:
+  - id: "supermarket"
+    label: "Supermarket"
+    primary_zone: "A"
+  - id: "main_atrium"
+    label: "Main Atrium"
+    primary_zone: "B"
+  - id: "cinema"
+    label: "Cinema"
+    primary_zone: "C"
+  - id: "food_court"
+    label: "Food Court"
+    primary_zone: "D"
+
+ramps:
+  - from_floor: "B1"
+    to_floor: "B2"
+    travel_time_sec: 22.0
+    congestion_threshold: 4
+    congestion_penalty_per_vehicle_sec: 5.0
+  - from_floor: "B2"
+    to_floor: "B3"
+    travel_time_sec: 22.0
+    congestion_threshold: 4
+    congestion_penalty_per_vehicle_sec: 5.0
+
+floors:
+  - id: "B1"
+    level_index: 1
+    zones:
+      - id: "A"
+        car_slots: 15
+        drive_time_from_floor_entry_sec: 15.0
+        walk_distance_m:
+          supermarket: 25.0
+          main_atrium: 55.0
+          cinema: 95.0
+          food_court: 80.0
+      - id: "B"
+        car_slots: 15
+        drive_time_from_floor_entry_sec: 22.0
+        walk_distance_m:
+          supermarket: 55.0
+          main_atrium: 20.0
+          cinema: 65.0
+          food_court: 55.0
+      - id: "C"
+        car_slots: 15
+        drive_time_from_floor_entry_sec: 30.0
+        walk_distance_m:
+          supermarket: 95.0
+          main_atrium: 60.0
+          cinema: 25.0
+          food_court: 45.0
+      - id: "D"
+        car_slots: 15
+        drive_time_from_floor_entry_sec: 28.0
+        walk_distance_m:
+          supermarket: 80.0
+          main_atrium: 50.0
+          cinema: 45.0
+          food_court: 20.0
+
+  - id: "B2"
+    level_index: 2
+    zones:
+      - id: "A"
+        car_slots: 15
+        drive_time_from_floor_entry_sec: 16.0
+        walk_distance_m:
+          supermarket: 40.0
+          main_atrium: 70.0
+          cinema: 110.0
+          food_court: 95.0
+      - id: "B"
+        car_slots: 15
+        drive_time_from_floor_entry_sec: 23.0
+        walk_distance_m:
+          supermarket: 70.0
+          main_atrium: 35.0
+          cinema: 80.0
+          food_court: 70.0
+      - id: "C"
+        car_slots: 15
+        drive_time_from_floor_entry_sec: 31.0
+        walk_distance_m:
+          supermarket: 110.0
+          main_atrium: 75.0
+          cinema: 40.0
+          food_court: 60.0
+      - id: "D"
+        car_slots: 15
+        drive_time_from_floor_entry_sec: 29.0
+        walk_distance_m:
+          supermarket: 95.0
+          main_atrium: 65.0
+          cinema: 60.0
+          food_court: 35.0
+
+  - id: "B3"
+    level_index: 3
+    zones:
+      - id: "A"
+        car_slots: 15
+        drive_time_from_floor_entry_sec: 17.0
+        walk_distance_m:
+          supermarket: 55.0
+          main_atrium: 85.0
+          cinema: 125.0
+          food_court: 110.0
+      - id: "B"
+        car_slots: 15
+        drive_time_from_floor_entry_sec: 24.0
+        walk_distance_m:
+          supermarket: 85.0
+          main_atrium: 50.0
+          cinema: 95.0
+          food_court: 85.0
+      - id: "C"
+        car_slots: 15
+        drive_time_from_floor_entry_sec: 32.0
+        walk_distance_m:
+          supermarket: 125.0
+          main_atrium: 90.0
+          cinema: 55.0
+          food_court: 75.0
+      - id: "D"
+        car_slots: 15
+        drive_time_from_floor_entry_sec: 30.0
+        walk_distance_m:
+          supermarket: 110.0
+          main_atrium: 80.0
+          cinema: 75.0
+          food_court: 50.0
+
+reward_weights:
+  drive_time: 1.0
+  walk_distance: 0.4
+  congestion: 1.5
+  reject_penalty: 50.0
+  balance_bonus: 0.5
+
+vehicle_types:
+  car:
+    enabled: true
+    slot_units: 1.0
+  motorbike:
+    enabled: false
+    slot_units: 0.25

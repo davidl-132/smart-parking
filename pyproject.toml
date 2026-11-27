@@ -1,0 +1,57 @@
+[project]
+name = "smart-parking"
+version = "0.1.0"
+description = "RL-first Smart Mall Parking orchestration system with occupancy forecasting and modular perception."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "lightgbm>=4.5.0",
+    "pyyaml>=6.0.2",
+    "pydantic>=2.9.0",
+    "gymnasium>=1.0.0",
+    "torch>=2.5.0",
+    "stable-baselines3>=2.4.0",
+    "sb3-contrib>=2.4.0",
+    "tensorboard>=2.18.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "websockets>=13.0",
+]
+vision = [
+    "ultralytics>=8.3.0",
+    "opencv-python>=4.10.0",
+    "shapely>=2.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+    "ipykernel>=6.29.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/smart_parking"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
